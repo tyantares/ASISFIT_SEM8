@@ -1,7 +1,8 @@
 package asisfit;
 
 import java.util.Scanner;
-import java.time.LocalDate;
+import java.time.LocalDate;/*
+nos permite obtener la fecha actual*/
 
 public class AsisFit {
 
@@ -37,7 +38,7 @@ public class AsisFit {
             switch (opcion) { //switch que evalua la opción del menu 
 
                 // REGISTRAR USUARIO
-                case 1: {
+                case 1: { //registrar ususario
 
                     if (registrados < usuarios.length) { /*este if esta aquí porque solo podemos 
 registrar 3 usuarios entonces evalua que no esten los 3*/
@@ -157,7 +158,7 @@ registrar 3 usuarios entonces evalua que no esten los 3*/
                         // Obtener fecha de registro
                         LocalDate fechaRegistro = LocalDate.now();
 
-                        // Guardar usuario en el arreglo
+                        // creamos un objeto para guardar el usuario en el arreglo
                         usuarios[registrados] = new Usuario(
                                 nombre, genero, fecha,
                                 unidadPeso, unidadMedida,
@@ -167,7 +168,7 @@ registrar 3 usuarios entonces evalua que no esten los 3*/
                                 precioSuscripcion, fechaRegistro
                         );
 
-                        registrados = registrados + 1; //contador que nos añade 1 al arreglo
+                        registrados = registrados + 1; //contador que nos añade añade un usuario al registro
 
                         System.out.println("\n¡REGISTRO COMPLETADO!");
                         System.out.println("Bienvenido a ASISFIT, " + nombre);
@@ -219,9 +220,9 @@ registrar 3 usuarios entonces evalua que no esten los 3*/
 
                         System.out.println("\n======= SELECCIONAR PERFIL =======");
 
-                        for (int i = 0; i < registrados; i++) {
+                        for (int i = 0; i < registrados; i++) { //este ciclo recorre nuestro arreglo para mostrar los perfiles registrados
 
-                            System.out.println((i + 1) + ". "
+                            System.out.println((i + 1) + ". " //se usa para que nuestros perfiles sean enumerados 
                                     + usuarios[i].getNombre());
                         }
 
@@ -230,19 +231,19 @@ registrar 3 usuarios entonces evalua que no esten los 3*/
                         int perfilElegido = leerOpcion( //se declara la variable perfil elegido para obtener la posiscion del usuario en el arreglo
                                 entrada, 1, registrados);
 
-                        // Obtener usuario seleccionado
+                        // esta variable guarda el objeto del usuario que seleccionamos en el arreglo
                         Usuario usuarioSeleccionado =
                                 usuarios[perfilElegido - 1]; //- 1 porque el arreglo inicia en 0
 
-                        if (usuarioSeleccionado.getPreferencia() == 1) { //se verifica que preferencia de entrenamiento escogio el ususario
+                        if (usuarioSeleccionado.getPreferencia() == 1) { //evalua que preferencia de entrenamiento escogio el ususario
                             Thread.sleep(3000);
-                            entrenamiento.recomendarRutina(
+                            entrenamiento.recomendarRutina( //ejecuta recomendar rutina de la clase entrenamiento
                                     usuarioSeleccionado);
 
                         } else {
 
                             System.out.println("\nHas seleccionado crear tus propios entrenamientos.");
-                            System.out.println("Consulta los ejercicios disponibles en ASISFIT.");
+                            System.out.println("Consulta los ejercicios disponibles en ASISFIT."); //el mensaje que arroja cuando el usuario escogio crear su propia rutina
                         }
                     }
 
@@ -252,11 +253,11 @@ registrar 3 usuarios entonces evalua que no esten los 3*/
                 // CONSULTAR EJERCICIOS, aquí solo llamamos el catalogo
                 case 4:
                     Thread.sleep(3000);
-                    entrenamiento.mostrarEjercicios();
+                    entrenamiento.mostrarEjercicios(); //llamamos al metodo de clase entrenamiento
                     Thread.sleep(3000);
                     break;
 
-                // SALIR, nos cierra el programiya y nos tira un mensaje
+                // SALIR, nos cierra el programita y nos tira un mensaje
                 case 5:
 
                     System.out.println("\nGracias por utilizar ASISFIT.");
@@ -293,7 +294,7 @@ registrar 3 usuarios entonces evalua que no esten los 3*/
             } else {
 
                 entrada.nextLine();
-
+                
                 System.out.println("\nOpcion no valida. Debe ingresar un numero.");
                 System.out.print("Seleccione una opcion: ");
             }
